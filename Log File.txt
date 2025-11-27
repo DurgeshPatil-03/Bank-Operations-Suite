@@ -1,0 +1,67 @@
+
+
+[2025-11-26 22:56:28.551890] Program Started
+
+[2025-11-26 22:56:36.506380] Program Started
+
+[2025-11-26 22:57:09.075115] Program Started
+
+[2025-11-26 22:57:18.473487] Emp_Log-In Attempted | User = Gopal@2002
+
+[2025-11-26 22:57:18.490415] Emp_Log-In Succesfull | User = Gopal@2002
+
+[2025-11-26 22:57:18.490753] User opened Main Menu
+
+[2025-11-26 22:57:20.486697] User Selected 'Account Servicess'
+
+[2025-11-26 22:57:26.096742] User chose 'Create Account'
+
+[2025-11-26 22:57:31.749810] 1010 is Created Succesfully
+
+[2025-11-26 22:58:26.500618] User chose 'Show All Accounts'
+
+[2025-11-26 22:58:40.595391] User chose 'Show Account Details'
+
+[2025-11-26 22:58:50.668757] User chose 'Update Account'
+
+[2025-11-26 22:59:03.054717] User in Update Menu for 1010
+
+[2025-11-26 22:59:07.302146] User check acount before/after for 1010
+
+[2025-11-26 22:59:19.578658] User update name for 1010
+
+[2025-11-26 22:59:41.060321] User updaet account type for 1010
+
+[2025-11-26 22:59:53.642044] User resetting password for 1010
+
+[2025-11-26 23:00:08.717541] User back to menu
+
+[2025-11-26 23:00:17.145708] User Return to Main Menu
+
+[2025-11-26 23:00:26.342819] User Selected 'Account Transection'
+
+[2025-11-26 23:00:36.074483] User opened Transection Menu for 1010
+
+[2025-11-26 23:00:38.192980] User Checked Balance for 1010
+
+[2025-11-26 23:00:51.369211] User attempted widrawal of 3000.0 from Account 1010
+
+[2025-11-26 23:00:56.645964] User Checked Balance for 1010
+
+[2025-11-26 23:01:04.743715] User Deposited 6000.0 in Account 1010
+
+[2025-11-26 23:01:08.019427] User Checked Balance for 1010
+
+[2025-11-26 23:01:13.398964] User Back to Menu
+
+[2025-11-26 23:01:18.016661] User Exit the Program
+[2025-11-26 23:06:01.969135] Program Started
+[2025-11-26 23:06:12.979751] Emp_Log-In Attempted | User = Gopal@2002
+[2025-11-26 23:06:13.012685] Emp_Log-In Succesfull | User = Gopal@2002
+[2025-11-26 23:06:13.013631] User opened Main Menu
+[2025-11-26 23:06:15.910245] User Exit the Program
+[2025-11-26 23:09:20.219272] Program Started
+[2025-11-26 23:09:31.630441] Emp_Log-In Attempted | User = Gopal@2002
+[2025-11-26 23:09:31.653966] Emp_Log-In Succesfull | User = Gopal@2002
+[2025-11-26 23:09:31.654305] User opened Main Menu
+[2025-11-26 23:09:34.975459] User Exit the Program
