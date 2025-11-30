@@ -1,59 +1,50 @@
-import mysql.connector as mconnect
+# import mysql.connector as mconnect
+from db import conn
 
 
-def new_emp():
-    conn = mconnect.connect(host = "localhost",user = "root",password = "root",database = "project")
-    curs = conn.cursor()
-    emp_id = int(input("Enter Employee ID = "))
-    name = input("Enter Full Name of Employee = ")
-    us_name = input("Enter User Name = ")
-    password = input("Enter Password = ")
-    dob = input("Enter Date of Birth (YYYY-MM-DD) = ")
-    curs.execute(f"INSERT INTO EMPLOYEE VALUES({emp_id},'{name}','{us_name}','{password}','{dob}');")
+def create_new_emp():
+    with conn.cursor() as curs:
+        emp_id = int(input("Enter Employee ID = "))
+        name = input("Enter Full Name of Employee = ")
+        us_name = input("Enter User Name = ")
+        password = input("Enter Password = ")
+        dob = input("Enter Date of Birth (YYYY-MM-DD) = ")
+        curs.execute("INSERT INTO EMPLOYEE VALUES(%s, %s, %s, %s, %s);", 
+                    (emp_id, name, us_name, password, dob))
+        
     conn.commit()
-    curs.close()
-    conn.close()
 
 def emp_info():
-    conn = mconnect.connect(host = "localhost",user = "root",password = "root",database = "project")
-    curs = conn.cursor()
-    emp_id = int(input("Enter Employee ID = "))
-    curs.execute(f"SELECT * FROM EMPLOYEE WHERE EMP_ID = {emp_id};")
-    for row in curs:
-        print(f"Employee ID : {row[0]}")
-        print(f"Employee Name : {row[1]}")
-        print(f"User Name : {row[2]}")
-        print(f"Password : {row[3]}")
-        print(f"Date of Birth : {row[4]}")
-    curs.close()
-    conn.close()
+    with conn.cursor() as curs:
+        emp_id = int(input("Enter Employee ID = "))
+
+        curs.execute("SELECT * FROM EMPLOYEE WHERE EMP_ID = %s;", (emp_id,))
+        for row in curs:
+            print(f"Employee ID : {row[0]}")
+            print(f"Employee Name : {row[1]}")
+            print(f"User Name : {row[2]}")
+            print(f"Password : {row[3]}")
+            print(f"Date of Birth : {row[4]}")
+
 
 def check_info(identity,password):
-    conn = mconnect.connect(host = "localhost",user = "root",password = "root",database = "project")
-    curs = conn.cursor()
-    curs.execute(f"SELECT USERNAME,PASSWORD FROM EMPLOYEE;")
-    for row in curs:
-        if identity == row[0] and password == row[1]:
-            print("Login Succesfully")
-            return True
-            break
+    with conn.cursor() as curs:
+        curs.execute("SELECT 1 FROM EMPLOYEE WHERE USERNAME = %s AND PASSWORD = %s;", (identity, password))
 
-        elif identity != row[0]:
-            print("Wrong ID try Again\n")
+        result = curs.fetchone()
+        if result:
+            print(f"{identity} login Succesfully")
+            return True        
+        else:
+            print("Worng ID or Passwor")
             return False
-            break
-
-        elif password != row[1]:
-            print("Wrong Password Try Again\n")
-            return False
-            break
 
 def menu():
     while True:
         ch = int(input("\n1.Create New Employee ID\n2.Check Existing Employee Details\n3.Exit\nEnter Your Choice = "))
         match ch:
             case 1:
-                new_emp()
+                create_new_emp()
 
             case 2:
                 emp_info()
